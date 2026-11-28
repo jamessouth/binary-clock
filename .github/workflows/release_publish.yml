@@ -1,0 +1,54 @@
+name: Release publish
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  release_publish:
+    name: Release on GitHub, publish to AUR
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+   
+ 
+ 
+      - name: Bundle font files
+        env: 
+          FONT_VERSION: ${{ github.ref_name }}
+        run: |
+          echo "PKGVER=${FONT_VERSION#v}" >> "$GITHUB_ENV"
+          mkdir -p dist
+          tar -czvf "dist/ttf-binary-clock-$PKGVER.tar.gz" ttf/ LICENSE
+          cp ./body.md ./PKGBUILD dist/
+   
+      - name: Calculate archive sum
+        run: echo "ARCHIVE_SUM=$(b2sum "dist/ttf-binary-clock-$PKGVER.tar.gz" | awk '{printf "%s", $1}')" >> "$GITHUB_ENV"
+      - name: Update dist/PKGBUILD with version
+        run: sed -i "/^pkgver/c\pkgver=$PKGVER" dist/PKGBUILD 
+      - name: Update dist/body.md with b2sums
+        run: sed -i "s/xxxx/$ARCHIVE_SUM/" dist/body.md
+      - name: Create release
+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd
+        with:
+          artifacts: "dist/ttf-binary-clock-$PKGVER.tar.gz"
+          bodyFile: "dist/body.md"
+          immutableCreate: true
+      - name: Publish to AUR
+        uses: KSXGitHub/github-actions-deploy-aur@084b0d9b15415bf9cdb65d44dad1efe37a354050
+        with:
+          pkgname: ttf-binary-clock
+          pkgbuild: dist/PKGBUILD
+          updpkgsums: 'true'
+          commit_username: ${{ secrets.AUR_USERNAME }}
+          commit_email: ${{ secrets.AUR_EMAIL }}
+          ssh_private_key: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
+          commit_message: Update to ${{ env.PKGVER }}

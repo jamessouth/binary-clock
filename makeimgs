@@ -1,0 +1,5 @@
+
+magick -size 300x30 -background none -fill "#1f2328" -font "$1" -pointsize 32 -gravity center label:"archive b2sum:" imgs/litemoderel.png
+
+magick -size 300x30 -background none -fill "#d1d7e0" -font "$1" -pointsize 32 -gravity center label:"archive b2sum:" imgs/darkmoderel.png
+
