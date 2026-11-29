@@ -34,7 +34,7 @@ jobs:
       - name: Create release
         uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd
         with:
-          artifacts: "dist/ttf-binary-clock-$PKGVER.tar.gz"
+          artifacts: dist/ttf-binary-clock-${{ env.PKGVER }}.tar.gz
           bodyFile: "dist/body.md"
           immutableCreate: true
       # - name: Publish to AUR
