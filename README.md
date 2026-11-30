@@ -12,7 +12,7 @@
 <p>&nbsp;</p>
 
 ## Description
-This repo is a family of fonts that represent numbers in base 2 as columns of dots like on a [binary clock](https://en.wikipedia.org/wiki/Binary_clock). The only glyphs are 0-9. Other characters should fall back to the first font that contains them.
+This repo is a family of monospace fonts that represent numbers as columns of dots in base 2, like on a [binary clock](https://en.wikipedia.org/wiki/Binary_clock). The only glyphs are 0-9. Other characters should fall back to the first font that contains them.
 
 <p>&nbsp;</p>
 

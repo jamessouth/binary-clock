@@ -3,21 +3,14 @@
 pkgname=ttf-binary-clock
 pkgver=0.0.3
 pkgrel=1
-pkgdesc='A family of fonts '
-arch=('x86_64')
-url='https://github.com/jamessouth/chyron'
-license=('MIT')
-options=('!debug')
-depends=('glibc')
-provides=('chyron')
-conflicts=('chyron')
-source=(
-  "${pkgname}-${pkgver}::${url}/releases/download/v${pkgver}/chyron"
-  "${pkgname}-${pkgver}-LICENSE::${url}/releases/download/v${pkgver}/LICENSE"
-)
+pkgdesc='A family of monospace fonts that represent numbers as columns of dots in base 2, like on a binary clock. The only glyphs are 0-9.'
+arch=('any')
+url='https://github.com/jamessouth/binary-clock'
+license=('OFL-1.1')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/ttf-binary-clock-${pkgver}.tar.gz")
 b2sums=('f')
 package() {
-  install -Dm755 "${srcdir}/${pkgname}-${pkgver}" "${pkgdir}/usr/bin/chyron"
-  install -Dm644 "${srcdir}/${pkgname}-${pkgver}-LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 *.ttf -t "${pkgdir}/usr/share/fonts/TTF/"
+  install -Dm644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}/"
 }
 
