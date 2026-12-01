@@ -29,7 +29,7 @@ jobs:
         run: echo "ARCHIVE_SUM=$(b2sum "dist/ttf-binary-clock-$PKGVER.tar.gz" | awk '{printf "%s", $1}')" >> "$GITHUB_ENV"
       - name: Update dist/PKGBUILD with version
         run: sed -i "/^pkgver/c\pkgver=$PKGVER" dist/PKGBUILD 
-      - name: Update dist/body.md with b2sums
+      - name: Update dist/body.md with b2sum
         run: sed -i "s/xxxx/$ARCHIVE_SUM/" dist/body.md
       - name: Create release
         uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd
@@ -37,13 +37,13 @@ jobs:
           artifacts: dist/ttf-binary-clock-${{ env.PKGVER }}.tar.gz
           bodyFile: "dist/body.md"
           immutableCreate: true
-      # - name: Publish to AUR
-      #   uses: KSXGitHub/github-actions-deploy-aur@084b0d9b15415bf9cdb65d44dad1efe37a354050
-      #   with:
-      #     pkgname: ttf-binary-clock
-      #     pkgbuild: dist/PKGBUILD
-      #     updpkgsums: 'true'
-      #     commit_username: ${{ secrets.AUR_USERNAME }}
-      #     commit_email: ${{ secrets.AUR_EMAIL }}
-      #     ssh_private_key: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
-      #     commit_message: Update to ${{ env.PKGVER }}
+      - name: Publish to AUR
+        uses: KSXGitHub/github-actions-deploy-aur@084b0d9b15415bf9cdb65d44dad1efe37a354050
+        with:
+          pkgname: ttf-binary-clock
+          pkgbuild: dist/PKGBUILD
+          updpkgsums: 'true'
+          commit_username: ${{ secrets.AUR_USERNAME }}
+          commit_email: ${{ secrets.AUR_EMAIL }}
+          ssh_private_key: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
+          commit_message: Update to ${{ env.PKGVER }}
