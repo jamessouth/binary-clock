@@ -22,7 +22,7 @@
     </picture>
 </div>
 
-This repo is a family of monospace fonts that represent numbers as columns of dots in base 2, like on a [binary clock](https://en.wikipedia.org/wiki/Binary_clock). Only glyphs 0-9 are implemented.
+This repo is a family of monospace fonts that represent numbers as columns of dots in base 2, like on a [binary clock](https://binaryclock.net). Only glyphs 0-9 are implemented.
 
 <p>&nbsp;</p>
 
@@ -46,6 +46,6 @@ This repo is a family of monospace fonts that represent numbers as columns of do
     </picture>
 </div>
 
-Install [from the AUR](https://aur.archlinux.org/packages/ttf-binary-clock) or download the tar from the [releases page](https://github.com/jamessouth/binary-clock/releases). Unpack the ttf files and the license to where you keep your fonts and licenses, respectfully.
+Install [from the AUR](https://aur.archlinux.org/packages/ttf-binary-clock) or download the tar from the [releases page](https://github.com/jamessouth/binary-clock/releases). Unpack the ttf files and the license to where you keep your fonts and licenses, respectively. Update as necessary.
 
 <p>&nbsp;</p>
