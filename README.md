@@ -1,7 +1,7 @@
 <div align="center">
     <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="imgs/darkmodebc.png">
-        <img alt="binary-clock" src="imgs/litemodebc.png">
+        <source media="(prefers-color-scheme: dark)" srcset="imgs/darkmodebcm.png">
+        <img alt="binary-clock-mono" src="imgs/litemodebcm.png">
     </picture>
 </div>
 
@@ -22,7 +22,7 @@
     </picture>
 </div>
 
-This repo is a family of monospace fonts that represent numbers as columns of dots in base 2, like on a [binary clock](https://binaryclock.net). Only glyphs 0-9 are implemented.
+This repo is a family of monospace fonts that represent numbers as columns of dots in base 2, like on a [binary clock](https://binaryclock.net). Only glyphs 0-9, space, and colon are implemented.
 
 <p>&nbsp;</p>
 
